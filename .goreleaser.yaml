@@ -90,8 +90,12 @@ changelog:
     exclude:
       - '^docs:'
       - '^test:'
-# release:
-#   draft: true
+release:
+  # Every build is a pre-release. The promote job in main.yml makes it a full
+  # release once a reviewer approves it, and replaces these notes.
+  prerelease: true
+  header: |
+    Pre-release for testing. It becomes a full release once it's approved.
 # The lines beneath this are called `modelines`. See `:help modeline`
 # Feel free to remove those if you don't want/use them.
 # yaml-language-server: $schema=https://goreleaser.com/static/schema.json
