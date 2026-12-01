@@ -14,7 +14,7 @@ semver='^v[0-9]+\.[0-9]+\.[0-9]+$'
 
 # A re-run of the same commit reuses its tag instead of using up a new number
 existing=$(git tag --points-at "$GITHUB_SHA" --list 'v*' | grep -E "$semver" | sort -V | tail -n1 || true)
-if [ -n "$existing" ]; then
+if [[ -n "$existing" ]]; then
   echo "$GITHUB_SHA is already tagged $existing, reusing it"
   { echo "version=$existing"; echo "new_tag=false"; } >> "$GITHUB_OUTPUT"
   exit 0
