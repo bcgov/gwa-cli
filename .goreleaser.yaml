@@ -94,6 +94,8 @@ release:
   # Every build is a pre-release. The promote job in main.yml makes it a full
   # release once a reviewer approves it, and replaces these notes.
   prerelease: true
+  # goreleaser asks for Latest unless this is false. The promote job sets it.
+  make_latest: false
   header: |
     Pre-release for testing. It becomes a full release once it's approved.
 # The lines beneath this are called `modelines`. See `:help modeline`
