@@ -86,7 +86,9 @@ Simply run `$ nix develop` in the project root. This will pull all the dependenc
 
 ## Deployment
 
-Details on how the deployment process work are coming soon as we migrate codebase languages.
+Every merge to `main` publishes the next version as a [GitHub pre-release](https://github.com/bcgov/gwa-cli/releases). Merges are patch bumps by default. Add the `release:minor` or `release:major` label to the PR for a bigger bump, or `norelease` to skip the release.
+
+To release it, test the pre-release and regenerate the command docs with `just docs`. Then approve the waiting "promote to release" job in the merge's Actions run. To hold a release back, leave the approval pending. If a newer merge replaces it, cancel the old run.
 
 Make sure you have GoReleaser installed to test locally.
 
